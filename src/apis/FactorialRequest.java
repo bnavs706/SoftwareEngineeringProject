@@ -3,24 +3,14 @@ package apis;
 public class FactorialRequest {
 
     private String inputSource;
-    // where inputs come from
-
     private String outputDestination;
-    // where outputs go
-
     private String inputResultDelimiter;
-    // separates the original number from its factorial result
-
     private String resultDelimiter;
-    // separates one result from the next
-
     private boolean useDefaultDelimiters;
 
     private InputSource inputSourceObject;
-    
     private OutputDestination outputDestinationObject;
-    
-    
+
     public FactorialRequest(
             String inputSource,
             String outputDestination,
@@ -33,8 +23,12 @@ public class FactorialRequest {
         this.inputResultDelimiter = inputResultDelimiter;
         this.resultDelimiter = resultDelimiter;
         this.useDefaultDelimiters = useDefaultDelimiters;
-        
+
+        this.inputSourceObject = new InputSource(inputSource);
+        this.outputDestinationObject =
+            new OutputDestination(outputDestination);
     }
+
     public FactorialRequest(
             InputSource inputSource,
             OutputDestination outputDestination) {
@@ -44,12 +38,15 @@ public class FactorialRequest {
         this.inputResultDelimiter = null;
         this.resultDelimiter = null;
         this.useDefaultDelimiters = true;
+
         this.inputSourceObject = inputSource;
         this.outputDestinationObject = outputDestination;
     }
+
     public String getInputSource() {
         return inputSource;
     }
+
     public String getOutputDestination() {
         return outputDestination;
     }
@@ -65,6 +62,7 @@ public class FactorialRequest {
     public boolean isUseDefaultDelimiters() {
         return useDefaultDelimiters;
     }
+
     public InputSource getInputSourceObject() {
         return inputSourceObject;
     }
