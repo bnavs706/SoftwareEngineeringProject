@@ -11,27 +11,23 @@ public class FactorialConceptualImplTest {
     @Test
     public void testFactorialOfFour() {
 
-        // Create the real computation component
         FactorialConceptualImpl conceptual =
             new FactorialConceptualImpl();
 
-        // Create a request containing 4
         FactorialComputationRequest request =
             new FactorialComputationRequest(
                 BigInteger.valueOf(4)
             );
 
-        // Execute the factorial calculation
         FactorialComputationResult result =
             conceptual.factorialOperator(request);
 
-        // Verify that 4! = 24
         assertEquals(
             BigInteger.valueOf(24),
             result.getResult()
         );
-        
     }
+
     @Test
     public void testNegativeFactorial() {
 
@@ -42,6 +38,31 @@ public class FactorialConceptualImplTest {
             new FactorialComputationRequest(
                 BigInteger.valueOf(-5)
             );
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            conceptual.factorialOperator(request);
+        });
+    }
+
+    @Test
+    public void testNullRequest() {
+
+        FactorialConceptualImpl conceptual =
+            new FactorialConceptualImpl();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            conceptual.factorialOperator(null);
+        });
+    }
+
+    @Test
+    public void testNullInput() {
+
+        FactorialConceptualImpl conceptual =
+            new FactorialConceptualImpl();
+
+        FactorialComputationRequest request =
+            new FactorialComputationRequest(null);
 
         assertThrows(IllegalArgumentException.class, () -> {
             conceptual.factorialOperator(request);

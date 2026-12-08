@@ -18,7 +18,7 @@ public class InMemoryFactorialProcessImpl
 	        numbers.add(BigInteger.valueOf(number));
 	    }
 
-	    return new FactorialDataList(numbers);
+	    return new FactorialDataImpl(numbers);
 	}
 
 	@Override

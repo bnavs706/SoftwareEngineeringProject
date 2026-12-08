@@ -24,7 +24,7 @@ public class ManualTestingFramework {
         FactorialNetworkAPI network =
             new FactorialNetworkImpl(conceptual, process);
 
-        // TODO 2: Run the computation
+        
 
         FactorialRequest request = new FactorialRequest(
             INPUT,

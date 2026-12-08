@@ -9,7 +9,19 @@ public class FactorialConceptualImpl
     public FactorialComputationResult factorialOperator(
             FactorialComputationRequest request) {
 
+        if (request == null) {
+            throw new IllegalArgumentException(
+                "Request cannot be null"
+            );
+        }
+
         BigInteger number = request.getInput();
+
+        if (number == null) {
+            throw new IllegalArgumentException(
+                "Input number cannot be null"
+            );
+        }
 
         if (number.compareTo(BigInteger.ZERO) < 0) {
             throw new IllegalArgumentException(

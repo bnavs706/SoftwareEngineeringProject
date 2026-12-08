@@ -8,8 +8,8 @@ public class TestFactorialProcessAPI {
     @Test
     public void testProcessCreation() {
 
-        FactorialProcessImpl process =
-                new FactorialProcessImpl();
+        FileFactorialProcessImpl process =
+                new FileFactorialProcessImpl();
 
         assertNotNull(process);
     }
