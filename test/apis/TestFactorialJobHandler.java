@@ -25,13 +25,13 @@ public class TestFactorialJobHandler {
                 mock(FactorialConceptualAPI.class);
 
         // Step 2: Create the real job handler
-        FactorialJobHandler handler =
-                new FactorialJobHandler(mockProcess, mockConceptual);
+        FactorialNetworkImpl handler =
+                new FactorialNetworkImpl(mockConceptual, mockProcess);
 
         assertNotNull(handler);
 
         // Step 3: Create fake input data
-        FactorialData fakeData = new FactorialDataList(
+        FactorialData fakeData = new FactorialDataImpl(
                 List.of(
                         BigInteger.valueOf(3),
                         BigInteger.valueOf(4)
@@ -66,7 +66,10 @@ public class TestFactorialJobHandler {
                 .thenReturn(result3, result4);
 
         // Step 8: Run the actual job handler
-        handler.handleJob(mockSource, mockDestination);
+        FactorialRequest request =
+                new FactorialRequest(mockSource, mockDestination);
+
+        handler.factorialRequest(request);
 
         // Step 9: Verify that dataStore was called
         verify(mockProcess).dataStore(
