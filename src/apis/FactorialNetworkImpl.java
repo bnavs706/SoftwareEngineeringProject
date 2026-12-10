@@ -12,6 +12,12 @@ public class FactorialNetworkImpl implements FactorialNetworkAPI {
             FactorialConceptualAPI conceptualAPI,
             FactorialProcessAPI processAPI) {
 
+        if (conceptualAPI == null || processAPI == null) {
+            throw new IllegalArgumentException(
+                "API dependencies cannot be null"
+            );
+        }
+
         this.conceptualAPI = conceptualAPI;
         this.processAPI = processAPI;
     }
@@ -20,37 +26,58 @@ public class FactorialNetworkImpl implements FactorialNetworkAPI {
     public FactorialResponse factorialRequest(
             FactorialRequest request) {
 
-        // Retrieve input and output locations
-        InputSource source = request.getInputSourceObject();
-
-        OutputDestination destination =
-            request.getOutputDestinationObject();
-
-        // Read numbers from the input
-        FactorialData data = processAPI.readData(source);
-
-        // Create a list to store factorial results
-        ArrayList<BigInteger> results = new ArrayList<>();
-
-        // Calculate the factorial of each number
-        for (BigInteger number : data.getValues()) {
-
-            FactorialComputationRequest computationRequest =
-                new FactorialComputationRequest(number);
-
-            FactorialComputationResult computationResult =
-                conceptualAPI.factorialOperator(computationRequest);
-
-            results.add(computationResult.getResult());
+        if (request == null) {
+            return new FactorialResponse(
+                "Error: Request cannot be null"
+            );
         }
 
-        // Package the calculated results
-        FactorialData resultData = new FactorialDataImpl(results);
+        try {
 
-        // Write the results
-        processAPI.dataStore(destination, resultData);
+            InputSource source = request.getInputSourceObject();
 
-        // Return a successful response
-        return new FactorialResponse("Computation successful");
+            OutputDestination destination =
+                request.getOutputDestinationObject();
+
+            if (source == null || destination == null) {
+                return new FactorialResponse(
+                    "Error: Input and output locations are required"
+                );
+            }
+
+            FactorialData data = processAPI.readData(source);
+
+            ArrayList<BigInteger> results = new ArrayList<>();
+
+            for (BigInteger number : data.getValues()) {
+
+                FactorialComputationRequest computationRequest =
+                    new FactorialComputationRequest(number);
+
+                FactorialComputationResult computationResult =
+                    conceptualAPI.factorialOperator(computationRequest);
+
+                results.add(computationResult.getResult());
+            }
+
+            FactorialData resultData =
+                new FactorialDataImpl(results);
+
+            processAPI.dataStore(destination, resultData);
+
+            return new FactorialResponse("Computation successful");
+
+        } catch (IllegalArgumentException e) {
+
+            return new FactorialResponse(
+                "Error: " + e.getMessage()
+            );
+
+        } catch (Exception e) {
+
+            return new FactorialResponse(
+                "Error: Unexpected computation failure"
+            );
+        }
     }
 }
