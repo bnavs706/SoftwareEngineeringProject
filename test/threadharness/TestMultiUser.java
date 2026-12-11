@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import apis.MultiThreadedFactorialNetworkImpl;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -59,6 +60,12 @@ public class TestMultiUser {
         }
 
         // Run multi threaded
+        FactorialNetworkAPI parallelCoordinator =
+                new MultiThreadedFactorialNetworkImpl(
+                    new FactorialConceptualImpl(),
+                    new FileFactorialProcessImpl()
+                );
+        
         ExecutorService threadPool =
                 Executors.newCachedThreadPool();
 
@@ -78,7 +85,7 @@ public class TestMultiUser {
                 String multiThreadOutputPath =
                         multiThreadedOut.getCanonicalPath();
 
-                TestUser testUser = testUsers.get(i);
+                TestUser testUser = new TestUser(parallelCoordinator);
 
                 results.add(threadPool.submit(
                     () -> testUser.run(multiThreadOutputPath)

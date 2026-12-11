@@ -69,4 +69,51 @@ public class ComputeEngineIntegrationTest {
             response.getMessage()
         );
     }
+
+    @Test
+    public void testMultiThreadedComputeEngine() {
+
+        FactorialConceptualImpl conceptual =
+                new FactorialConceptualImpl();
+
+        InMemoryFactorialProcessImpl process =
+                new InMemoryFactorialProcessImpl();
+
+        MultiThreadedFactorialNetworkImpl network =
+                new MultiThreadedFactorialNetworkImpl(
+                    conceptual, process
+                );
+
+        InMemoryInputSource input =
+                new InMemoryInputSource(
+                    List.of(1, 15, 10, 5, 2, 3, 8)
+                );
+
+        InMemoryOutputDestination output =
+                new InMemoryOutputDestination();
+
+        FactorialRequest request =
+                new FactorialRequest(input, output);
+
+        FactorialResponse response =
+                network.factorialRequest(request);
+
+        assertEquals(
+            "Computation successful",
+            response.getMessage()
+        );
+
+        assertEquals(
+            List.of(
+                "1",
+                "1307674368000",
+                "3628800",
+                "120",
+                "2",
+                "6",
+                "40320"
+            ),
+            output.getResults()
+        );
+    }
 }
