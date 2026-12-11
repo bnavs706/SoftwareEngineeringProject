@@ -104,11 +104,11 @@ public class TestMultiUser {
     }
 
     private List<String> loadAllOutput(
-            String prefix, int nThreads) throws IOException {
+            String prefix, int threadCount) throws IOException {
 
         List<String> result = new ArrayList<>();
 
-        for (int i = 0; i < nThreads; i++) {
+        for (int i = 0; i < threadCount; i++) {
 
             File output = new File(prefix + i);
 
