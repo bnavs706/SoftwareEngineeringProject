@@ -1,19 +1,31 @@
-apply plugin: 'java'
-apply plugin: 'eclipse'
+plugins {
+    id 'java'
+    id 'eclipse'
+    id 'com.google.protobuf' version '0.9.4'
+}
 
-eclipse.project.name = 'FillThisIn' 
+eclipse.project.name = 'FillThisIn'
 
 sourceSets {
-	main {
-	  java {
-		srcDirs = ['src']
-	  }
-	}
-	test {
-	  java {
-	     srcDirs = ['test']
-	  }
-	 }
+    main {
+        java {
+            srcDirs = [
+                'src',
+                'build/generated/source/proto/main/java',
+                'build/generated/source/proto/main/grpc'
+            ]
+        }
+
+        proto {
+            srcDirs = ['proto']
+        }
+    }
+
+    test {
+        java {
+            srcDirs = ['test']
+        }
+    }
 }
 
 repositories {
@@ -23,15 +35,60 @@ repositories {
 dependencies {
     testImplementation('org.junit.jupiter:junit-jupiter:5.13.4')
     testRuntimeOnly('org.junit.platform:junit-platform-launcher:1.13.4')
-	testImplementation('org.mockito:mockito-core:5.10.0')
-	implementation('com.google.code.gson:gson:2.13.1')
-	testImplementation('fr.inria.gforge.spoon:spoon-core:10.4.0')
-	
+    testImplementation('org.mockito:mockito-core:5.10.0')
+    implementation('com.google.code.gson:gson:2.13.1')
+    testImplementation('fr.inria.gforge.spoon:spoon-core:10.4.0')
+
+    // Checkpoint 7 - gRPC dependencies
+    implementation 'io.grpc:grpc-netty-shaded:1.68.1'
+    implementation 'io.grpc:grpc-protobuf:1.68.1'
+    implementation 'io.grpc:grpc-stub:1.68.1'
+    implementation 'com.google.protobuf:protobuf-java:3.25.5'
+
+    compileOnly 'javax.annotation:javax.annotation-api:1.3.2'
+}
+
+protobuf {
+    protoc {
+        artifact = 'com.google.protobuf:protoc:3.25.5'
+    }
+
+    plugins {
+        grpc {
+            artifact = 'io.grpc:protoc-gen-grpc-java:1.68.1'
+        }
+    }
+
+    generateProtoTasks {
+        all().each { task ->
+            task.plugins {
+                grpc {}
+            }
+        }
+    }
 }
 
 test {
     useJUnitPlatform()
-       filter {
-        
+
+    filter {
     }
+}
+
+compileJava.dependsOn generateProto
+
+tasks.register('runComputeServer', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'network.ComputeServer'
+}
+
+tasks.register('runFactorialClient', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'network.FactorialClient'
+    standardInput = System.in
+    
+}
+tasks.register('runDataStoreServer', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'network.DataStoreServer'
 }
