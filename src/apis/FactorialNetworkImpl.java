@@ -5,8 +5,8 @@ import java.util.ArrayList;
 
 public class FactorialNetworkImpl implements FactorialNetworkAPI {
 
-    private FactorialConceptualAPI conceptualAPI;
-    private FactorialProcessAPI processAPI;
+    private final FactorialConceptualAPI conceptualAPI;
+    private final FactorialProcessAPI processAPI;
 
     public FactorialNetworkImpl(
             FactorialConceptualAPI conceptualAPI,
@@ -33,7 +33,6 @@ public class FactorialNetworkImpl implements FactorialNetworkAPI {
         }
 
         try {
-
             InputSource source = request.getInputSourceObject();
 
             OutputDestination destination =
@@ -47,21 +46,7 @@ public class FactorialNetworkImpl implements FactorialNetworkAPI {
 
             FactorialData data = processAPI.readData(source);
 
-            ArrayList<BigInteger> results = new ArrayList<>();
-
-            for (BigInteger number : data.getValues()) {
-
-                FactorialComputationRequest computationRequest =
-                    new FactorialComputationRequest(number);
-
-                FactorialComputationResult computationResult =
-                    conceptualAPI.factorialOperator(computationRequest);
-
-                results.add(computationResult.getResult());
-            }
-
-            FactorialData resultData =
-                new FactorialDataImpl(results);
+            FactorialData resultData = computeResults(data);
 
             processAPI.dataStore(destination, resultData);
 
@@ -79,5 +64,25 @@ public class FactorialNetworkImpl implements FactorialNetworkAPI {
                 "Error: Unexpected computation failure"
             );
         }
+    }
+
+    protected BigInteger computeFactorial(BigInteger number) {
+
+        FactorialComputationRequest request =
+            new FactorialComputationRequest(number);
+
+        return conceptualAPI.factorialOperator(request).getResult();
+    }
+
+    protected FactorialData computeResults(FactorialData data)
+            throws Exception {
+
+        ArrayList<BigInteger> results = new ArrayList<>();
+
+        for (BigInteger number : data.getValues()) {
+            results.add(computeFactorial(number));
+        }
+
+        return new FactorialDataImpl(results);
     }
 }
