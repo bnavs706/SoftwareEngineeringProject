@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "network";
+option java_outer_classname = "FactorialProto";
+
+service FactorialService {
+    rpc Compute (ComputeRequest) returns (ComputeResponse);
+}
+
+message ComputeRequest {
+    repeated string numbers = 1;
+    string input_file = 2;
+    string output_file = 3;
+}
+
+message ComputeResponse {
+    bool success = 1;
+    string message = 2;
+}
