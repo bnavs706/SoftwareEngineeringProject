@@ -7,18 +7,19 @@ plugins {
 eclipse.project.name = 'FillThisIn'
 
 sourceSets {
-   main {
-    java {
-        srcDirs = [
-            'src',
-            'build/generated/source/proto/main/java',
-            'build/generated/source/proto/main/grpc'
-        ]
+    main {
+        java {
+            srcDirs = [
+                'src',
+                'build/generated/source/proto/main/java',
+                'build/generated/source/proto/main/grpc'
+            ]
+        }
+
+        proto {
+            srcDirs = ['proto']
+        }
     }
-    proto {
-        srcDirs = ['proto']
-    }
-}
 
     test {
         java {
@@ -74,15 +75,15 @@ test {
     }
 }
 
-test {
-    useJUnitPlatform()
-
-    filter {
-    }
-}
-
 compileJava.dependsOn generateProto
+
 tasks.register('runComputeServer', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'network.ComputeServer'
+}
+
+tasks.register('runFactorialClient', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'network.FactorialClient'
+    standardInput = System.in
 }
