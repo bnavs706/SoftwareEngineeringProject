@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "network";
+option java_outer_classname = "DataStoreProto";
+
+service DataStoreService {
+    rpc ReadData (ReadDataRequest) returns (ReadDataResponse);
+    rpc StoreData (StoreDataRequest) returns (StoreDataResponse);
+}
+
+message ReadDataRequest {
+    string location = 1;
+}
+
+message ReadDataResponse {
+    repeated string values = 1;
+}
+
+message StoreDataRequest {
+    string location = 1;
+    repeated string values = 2;
+}
+
+message StoreDataResponse {
+    bool success = 1;
+}

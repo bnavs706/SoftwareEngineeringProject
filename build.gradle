@@ -86,4 +86,9 @@ tasks.register('runFactorialClient', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'network.FactorialClient'
     standardInput = System.in
+    
+}
+tasks.register('runDataStoreServer', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'network.DataStoreServer'
 }
